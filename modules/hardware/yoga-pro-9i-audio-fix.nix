@@ -90,6 +90,12 @@ let
         count=$((count + 1))
     done
 
+    # The amps above run at a fixed gain and ignore the codec's volume, so
+    # PipeWire does volume in software (see the wireplumber rule below) and the
+    # codec controls are pinned to full + unmuted here.
+    ${pkgs.alsa-utils}/bin/amixer -c0 -q set Master 100% unmute
+    ${pkgs.alsa-utils}/bin/amixer -c0 -q set Speaker 100% unmute
+
     echo "Speaker initialization complete"
   '';
 in
@@ -102,6 +108,22 @@ in
   ];
 
   boot.kernelModules = [ "i2c-dev" ];
+
+  # The codec's hardware volume does nothing to the i2c-bypassed speaker amps
+  # (only its mute switch reaches them), so every non-zero level was full
+  # volume. Make PipeWire scale volume in software for this card instead.
+  services.pipewire.wireplumber.extraConfig."51-yoga-soft-mixer" = {
+    "monitor.alsa.rules" = [
+      {
+        matches = [
+          { "device.name" = "alsa_card.pci-0000_00_1f.3-platform-skl_hda_dsp_generic"; }
+        ];
+        actions.update-props = {
+          "api.alsa.soft-mixer" = true;
+        };
+      }
+    ];
+  };
 
   systemd.services.turn-on-speakers = {
     description = "Turn on speakers using i2c configuration";
