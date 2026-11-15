@@ -122,6 +122,11 @@
         eval "$*" &> /dev/null & 
       }
 
+      # Launch IntelliJ detached so it survives closing the terminal: idea <path>
+      idea() {
+        setsid -f intellij-idea "$@" > /dev/null 2>&1
+      }
+
       # Find a file
       ffind() {
           [[ -z "$1" ]] && { echo "Usage: ffind <partial-filename> [dir]" >&2; return 2; }
