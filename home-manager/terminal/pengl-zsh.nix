@@ -21,6 +21,12 @@
       eval $(opam env)
       export PATH="$HOME/.npm-global/bin:$PATH"
       compdef _files trash
+
+      # Word deletion for VTE terminals (ddterm), matching the SendKey remaps
+      # in wezterm.lua. VTE sends ^H for Ctrl+Backspace and ^[[3;5~ for
+      # Ctrl+Delete; wezterm intercepts both keys, so this is a no-op there.
+      bindkey '^H' backward-kill-word
+      bindkey '^[[3;5~' kill-word
     '';
   };
 

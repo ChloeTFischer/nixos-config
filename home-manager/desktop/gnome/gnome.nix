@@ -10,6 +10,7 @@
     gnomeExtensions.appindicator
     gnomeExtensions.color-picker
     gnomeExtensions.window-calls
+    gnomeExtensions.ddterm # drop-down terminal, toggled with Super+T (see dconf below)
     wmctrl
   ];
   dconf.settings = {
@@ -22,6 +23,90 @@
         "touchx@neuromorph"
         "appindicatorsupport@rgcjonas.gmail.com"
         "window-calls@domandoman.xyz"
+        "ddterm@amezin.github.com"
+      ];
+    };
+    # Replaces ddterm's default F12, which collides with browser devtools.
+    "com/github/amezin/ddterm" = {
+      ddterm-toggle-hotkey = [ "<Super>t" ];
+
+      # In-terminal shortcuts mirroring home-manager/terminal/wezterm.lua (plus
+      # the wezterm defaults that config doesn't override, e.g. Ctrl+Shift+C/V).
+      # Not mirrorable: wezterm's SendKey remaps, Ctrl+A copy-scrollback,
+      # right-click paste, Ctrl+N/Ctrl+Q (ddterm has a single window).
+      shortcut-terminal-copy = [
+        "<Alt>c"
+        "<Ctrl><Shift>c"
+        "Copy"
+      ];
+      shortcut-terminal-paste = [
+        "<Ctrl>v"
+        "<Ctrl><Shift>v"
+        "Paste"
+      ];
+
+      shortcut-win-new-tab = [
+        "<Ctrl>t"
+        "<Ctrl><Shift>t"
+      ];
+      shortcut-page-close = [
+        "<Ctrl>w"
+        "<Ctrl><Shift>w"
+      ];
+      shortcut-next-tab = [
+        "<Ctrl>Tab"
+        "<Ctrl>Page_Down"
+      ];
+      shortcut-prev-tab = [
+        "<Ctrl><Shift>Tab"
+        "<Ctrl><Shift>ISO_Left_Tab"
+        "<Ctrl>Page_Up"
+      ];
+      # Ctrl+N like wezterm; ddterm's Alt+N defaults would eat readline's
+      # digit-argument. Ctrl+0 stays font reset, as in wezterm.
+      shortcut-switch-to-tab-1 = [ "<Ctrl>1" ];
+      shortcut-switch-to-tab-2 = [ "<Ctrl>2" ];
+      shortcut-switch-to-tab-3 = [ "<Ctrl>3" ];
+      shortcut-switch-to-tab-4 = [ "<Ctrl>4" ];
+      shortcut-switch-to-tab-5 = [ "<Ctrl>5" ];
+      shortcut-switch-to-tab-6 = [ "<Ctrl>6" ];
+      shortcut-switch-to-tab-7 = [ "<Ctrl>7" ];
+      shortcut-switch-to-tab-8 = [ "<Ctrl>8" ];
+      shortcut-switch-to-tab-9 = [ "<Ctrl>9" ];
+      shortcut-switch-to-tab-10 = lib.hm.gvariant.mkEmptyArray lib.hm.gvariant.type.string;
+
+      # ddterm names splits by the divider: "vertical-split" puts panes side by
+      # side (wezterm SplitHorizontal), "horizontal-split" stacks them.
+      shortcut-split-vertical = [
+        "<Ctrl><Alt>h"
+        "<Ctrl><Alt>l"
+      ];
+      shortcut-split-horizontal = [
+        "<Ctrl><Alt>j"
+        "<Ctrl><Alt>k"
+      ];
+      # ddterm allows at most two panes, so every direction means "the other one".
+      shortcut-focus-other-pane = [
+        "<Ctrl><Shift>h"
+        "<Ctrl><Shift>j"
+        "<Ctrl><Shift>k"
+        "<Ctrl><Shift>l"
+      ];
+      # inc moves the divider right/down.
+      shortcut-split-position-dec = [
+        "<Ctrl><Alt>Left"
+        "<Ctrl><Alt>Up"
+      ];
+      shortcut-split-position-inc = [
+        "<Ctrl><Alt>Right"
+        "<Ctrl><Alt>Down"
+      ];
+      # Ctrl+Shift+H went to pane focus above.
+      shortcut-find-prev = [ "<Ctrl><Alt><Shift>g" ];
+
+      shortcut-font-scale-increase = [
+        "<Ctrl>equal"
+        "<Ctrl>plus"
       ];
     };
     "org/gnome/desktop/wm/keybindings" = {
