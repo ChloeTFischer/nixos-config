@@ -29,34 +29,35 @@
   # File pickers. xdg-desktop-portal-gnome (51) delegates FileChooser to
   # Nautilus over D-Bus, so with Nautilus excluded every picker request fails
   # ("Delegated FileChooser call failed: The name is not activatable"). Route
-  # FileChooser to the KDE backend instead -- the same KIO dialog Dolphin uses.
-  xdg.portal = {
-    extraPortals = [ pkgs.kdePackages.xdg-desktop-portal-kde ];
+  # FileChooser to xdg-desktop-portal-gtk, which draws its own GTK dialog and
+  # is already part of the GNOME portal set.
+  #
+  # Don't route it to xdg-desktop-portal-kde instead: on startup it registers
+  # with the host portal (org.freedesktop.portal.Registry) while
+  # xdg-desktop-portal is blocked creating its proxy, so the two deadlock until
+  # a 25s D-Bus timeout and the FileChooser interface is dropped entirely. That
+  # stall chains into GNOME Shell's Screencast service and froze the desktop
+  # for ~90s at login.
+  xdg.portal.config.gnome = {
     # This lands in /etc/xdg/xdg-desktop-portal/gnome-portals.conf and fully
     # replaces gnome-session's copy in share/, so its Secret line is carried
     # over. A ~/.config/xdg-desktop-portal/gnome-portals.conf would override
     # this one in turn -- don't leave one lying around.
-    config.gnome = {
-      default = [
-        "gnome"
-        "gtk"
-      ];
-      "org.freedesktop.impl.portal.FileChooser" = [ "kde" ];
-      "org.freedesktop.impl.portal.Secret" = [
-        "oo7-portal"
-        "gnome-keyring"
-      ];
-    };
+    default = [
+      "gnome"
+      "gtk"
+    ];
+    "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
+    "org.freedesktop.impl.portal.Secret" = [
+      "oo7-portal"
+      "gnome-keyring"
+    ];
   };
 
-  # Make GTK3 apps go through the portal instead of drawing GTK's own
-  # in-process chooser.
-  #
-  # Do NOT add GDK_DEBUG=portals here for GTK4. Session-wide it also hits the
-  # portal backends themselves (xdg-desktop-portal-gnome is GTK4): they block
-  # on org.freedesktop.portal.Desktop while xdg-desktop-portal blocks on them,
-  # a deadlock broken only by 25s D-Bus timeouts. GNOME Shell's startup waits
-  # on the Screencast service caught in that chain, which froze the desktop
-  # for ~90s at login. Scope it to a single app's launcher if ever needed.
-  environment.sessionVariables.GTK_USE_PORTAL = "1";
+  # Do NOT set GTK_USE_PORTAL=1 (GTK3) or GDK_DEBUG=portals (GTK4) session-wide.
+  # Besides file choosers they make GTK read its settings through
+  # org.freedesktop.portal.Settings, and that includes the portal backends
+  # themselves (xdg-desktop-portal-gtk is GTK3, -gnome is GTK4): each blocks on
+  # xdg-desktop-portal while it blocks on them, the same login freeze as above.
+  # Scope either to a single app's launcher if ever needed.
 }
