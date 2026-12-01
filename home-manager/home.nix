@@ -89,6 +89,8 @@ in
     texliveFull
     scenebuilder
     bruno
+    freecad
+    bambu-studio
 
     # Media editing
     krita

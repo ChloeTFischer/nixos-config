@@ -15,6 +15,10 @@
 
   networking.hostName = "penglaptop";
 
+  # Compressed swap in RAM (zstd, up to 50% of RAM, priority 5), used before
+  # the disk swap partition in hardware-configuration.nix (priority -2).
+  zramSwap.enable = true;
+
   # Windows dual-boot: chainload from this machine's own Windows ESP.
   boot.loader.grub.extraEntries = ''
     menuentry "Windows" {
@@ -52,6 +56,16 @@
       nvidiaBusId = "PCI:1:0:0";
     };
   };
+
+  # The NVIDIA 535 driver registers a phantom backlight (nvidia_0) for the dGPU,
+  # which drives no panel here (eDP-1 is on the Intel iGPU -> intel_backlight).
+  # systemd-backlight fails on it with EINVAL dozens of times per boot, and
+  # sometimes its write hangs in the driver for the full 90s start timeout; when
+  # that lands during login, GNOME Shell's main thread is stuck behind it (gray,
+  # frozen desktop until systemd kills the helper). Every freeze from 2026-11-17
+  # on matched such a hang starting 1.6-3s after login. Nothing uses nvidia_0,
+  # and 535 has no module option to drop it, so mask the helper for it.
+  systemd.services."systemd-backlight@backlight:nvidia_0".enable = false;
 
   # Steam configuration
   programs.steam = {

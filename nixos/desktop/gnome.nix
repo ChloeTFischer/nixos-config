@@ -35,9 +35,7 @@
   # Don't route it to xdg-desktop-portal-kde instead: on startup it registers
   # with the host portal (org.freedesktop.portal.Registry) while
   # xdg-desktop-portal is blocked creating its proxy, so the two deadlock until
-  # a 25s D-Bus timeout and the FileChooser interface is dropped entirely. That
-  # stall chains into GNOME Shell's Screencast service and froze the desktop
-  # for ~90s at login.
+  # a 25s D-Bus timeout and the FileChooser interface is dropped entirely.
   xdg.portal.config.gnome = {
     # This lands in /etc/xdg/xdg-desktop-portal/gnome-portals.conf and fully
     # replaces gnome-session's copy in share/, so its Secret line is carried
@@ -58,6 +56,6 @@
   # Besides file choosers they make GTK read its settings through
   # org.freedesktop.portal.Settings, and that includes the portal backends
   # themselves (xdg-desktop-portal-gtk is GTK3, -gnome is GTK4): each blocks on
-  # xdg-desktop-portal while it blocks on them, the same login freeze as above.
-  # Scope either to a single app's launcher if ever needed.
+  # xdg-desktop-portal while it blocks on them, stalling portal startup on 25s
+  # D-Bus timeouts. Scope either to a single app's launcher if ever needed.
 }

@@ -55,7 +55,16 @@
         nix-path = config.nix.nixPath;
         # Hard-link identical files in the store
         auto-optimise-store = true;
+        # Cap build parallelism. The defaults (max-jobs = auto, cores = 0)
+        # let up to nproc derivations each run make -j$(nproc); one big C++
+        # build like bambu-studio then spawns ~22 g++ processes and exhausts
+        # RAM. 4 x 6 keeps a single heavy build at roughly 6-15 GB.
+        max-jobs = 4;
+        cores = 6;
       };
+      # Builds yield CPU and disk to the desktop instead of competing with it.
+      daemonCPUSchedPolicy = "batch";
+      daemonIOSchedClass = "idle";
       # Opinionated: disable channels
       channel.enable = false;
 
@@ -66,6 +75,16 @@
         warn-dirty = false
       '';
     };
+
+  # Hard memory ceiling for everything nix-daemon spawns (builds run in its
+  # cgroup). Above MemoryHigh the kernel throttles and reclaims inside that
+  # cgroup only; at MemoryMax the build is OOM-killed and fails cleanly
+  # instead of swapping the whole session into a freeze. Percentages are of
+  # physical RAM, so this scales per host.
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "60%";
+    MemoryMax = "75%";
+  };
 
   # Nix garbage collection. Runs `nh clean all` as root on a weekly timer, so
   # it prunes system generations as well as user/home-manager ones (a user-level
