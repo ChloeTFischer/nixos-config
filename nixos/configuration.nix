@@ -60,8 +60,8 @@
         # let up to nproc derivations each run make -j$(nproc); one big C++
         # build like bambu-studio then spawns ~22 g++ processes and exhausts
         # RAM. 4 x 6 keeps a single heavy build at roughly 6-15 GB.
-        max-jobs = 4;
-        cores = 6;
+        max-jobs = lib.mkDefault 4;
+        cores = lib.mkDefault 6;
         # Official NixOS CUDA binary cache (replaced cuda-maintainers.cachix.org)
         # so unfree CUDA packages like ollama-cuda and CUDA deps don't compile
         # from source. Kept via extra-* so cache.nixos.org stays first.
@@ -88,13 +88,20 @@
 
   # Hard memory ceiling for everything nix-daemon spawns (builds run in its
   # cgroup). Above MemoryHigh the kernel throttles and reclaims inside that
-  # cgroup only; at MemoryMax the build is OOM-killed and fails cleanly
-  # instead of swapping the whole session into a freeze. Percentages are of
-  # physical RAM, so this scales per host.
+  # cgroup only; at MemoryMax + MemorySwapMax the build is OOM-killed and
+  # fails cleanly instead of swapping the whole session into a freeze.
+  # Percentages are of physical RAM, so hosts with less headroom can override
+  # these defaults (see hosts/penglpc/configuration.nix).
   systemd.services.nix-daemon.serviceConfig = {
-    MemoryHigh = "60%";
-    MemoryMax = "75%";
+    MemoryHigh = lib.mkDefault "60%";
+    MemoryMax = lib.mkDefault "75%";
+    MemorySwapMax = lib.mkDefault "1G";
   };
+
+  # Safety net for runaway memory usage outside nix-daemon (browsers, IDEs,
+  # games). Kills a single offending process before swap thrashing freezes the
+  # desktop, instead of systemd-oomd killing an entire user slice.
+  services.earlyoom.enable = true;
 
   # Nix garbage collection. Runs `nh clean all` as root on a weekly timer, so
   # it prunes system generations as well as user/home-manager ones (a user-level
