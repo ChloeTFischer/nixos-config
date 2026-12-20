@@ -69,30 +69,19 @@
     };
 
     initContent = ''
-      # Function to get current hostname for flake configuration
-      get_flake_host() {
-        local hostname=$(hostname)
-        echo "$hostname"
-      }
-
       # Dynamic NixOS rebuild
       rs() {
-        local host=$(get_flake_host)
-        (cd ~/Documents/nix-config && nix fmt ./; gaa)
-        sudo nixos-rebuild switch --flake ~/Documents/nix-config#$host
+        (cd ~/Documents/nix-config && nix fmt ./ && gaa) && nh os switch "$@"
       }
 
       # Dynamic home-manager rebuild
       rh() {
-        local host=$(get_flake_host)
-        (cd ~/Documents/nix-config && nix fmt ./; gaa)
-        home-manager switch --flake ~/Documents/nix-config#pengl@$host
+        (cd ~/Documents/nix-config && nix fmt ./ && gaa) && nh home switch "$@"
       }
 
       # Rebuild both
       ra() {
-        rs
-        rh
+        rs && rh
       }
 
       # Git helper functions

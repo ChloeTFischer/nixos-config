@@ -23,6 +23,18 @@
     # Claude desktop app
     claude-desktop.url = "github:nmcbride/claude-desktop-nix";
     claude-desktop.inputs.nixpkgs.follows = "nixpkgs";
+
+    # Claude Code CLI
+    claude-code-nix = {
+      url = "github:sadjow/claude-code-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Google Antigravity
+    antigravity-nix = {
+      url = "github:jacopone/antigravity-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

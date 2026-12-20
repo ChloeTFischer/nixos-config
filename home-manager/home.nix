@@ -44,7 +44,8 @@ in
       outputs.overlays.additions
       outputs.overlays.modifications
       outputs.overlays.unstable-packages
-      inputs.claude-desktop.overlays.default
+      inputs.claude-code-nix.overlays.default
+      inputs.antigravity-nix.overlays.default
     ];
     config = {
       allowUnfree = true;
@@ -173,7 +174,9 @@ in
     opencode
     claude-code
     claude-monitor
-    claude-desktop
+    google-antigravity
+    google-antigravity-ide
+    google-antigravity-cli
     czkawka
 
     # Remote access

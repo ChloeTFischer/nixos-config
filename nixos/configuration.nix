@@ -12,6 +12,7 @@
   # You can import other NixOS modules here
   imports = [
     ./desktop/default.nix
+    inputs.claude-desktop.nixosModules.default
   ];
 
   nixpkgs = {
@@ -61,6 +62,15 @@
         # RAM. 4 x 6 keeps a single heavy build at roughly 6-15 GB.
         max-jobs = 4;
         cores = 6;
+        # Official NixOS CUDA binary cache (replaced cuda-maintainers.cachix.org)
+        # so unfree CUDA packages like ollama-cuda and CUDA deps don't compile
+        # from source. Kept via extra-* so cache.nixos.org stays first.
+        extra-substituters = [
+          "https://cache.nixos-cuda.org"
+        ];
+        extra-trusted-public-keys = [
+          "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+        ];
       };
       # Builds yield CPU and disk to the desktop instead of competing with it.
       daemonCPUSchedPolicy = "batch";
@@ -198,13 +208,19 @@
   programs.firefox.enable = true;
   programs.zsh.enable = true;
 
+  # Official Claude desktop app (Chat, Cowork micro-VM sandbox, Claude Code)
+  programs.claude-desktop = {
+    enable = true;
+    cowork.kvmUsers = [ "pengl" ];
+  };
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     #  wget
     git
     mangohud
-    nvtopPackages.full
+    nvtop
     keyd
     # Audio tools moved to yoga-pro-9i-audio.nix module
 
