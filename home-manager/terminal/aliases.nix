@@ -83,6 +83,23 @@
         rs && rh
       }
 
+      # Block sleep until Ctrl-C, or for a set time: awake | awake 30m | awake 1h 30m
+      awake() {
+        if [[ $# -eq 0 ]]; then
+          echo "Blocking sleep until Ctrl-C"
+          systemd-inhibit --what=sleep:idle:handle-lid-switch --who=awake --why="awake" sleep infinity
+        else
+          echo "Blocking sleep for $*"
+          systemd-inhibit --what=sleep:idle:handle-lid-switch --who=awake --why="awake" sleep "$@"
+        fi
+      }
+
+      # List saved ssh host aliases (from ~/.ssh/config and its Includes, wildcards skipped)
+      sshlist() {
+        awk 'tolower($1) == "host" { for (i = 2; i <= NF; i++) if ($i !~ /[*?!]/) print $i }' \
+          ~/.ssh/config ~/.ssh/config.local 2>/dev/null | sort -u
+      }
+
       # Search shell history
       hg() {
         history | grep "$@"
