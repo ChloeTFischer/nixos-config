@@ -114,6 +114,48 @@
     };
   };
 
+  # Remove stale indirect Nix GC roots living under /tmp whose mtime is older
+  # than 14 days. systemd-tmpfiles's default `10d` rule checks atime, so weekly
+  # `nh clean` scans keep /tmp GC root symlinks alive indefinitely.
+  systemd.services.nh-clean.serviceConfig.ExecStartPre = lib.getExe (
+    pkgs.writeShellApplication {
+      name = "nh-clean-prune-tmp-gcroots";
+      runtimeInputs = [ pkgs.coreutils ];
+      text = ''
+        max_age=$((14 * 86400))
+        now=$(date +%s)
+        gcroots_dir=/nix/var/nix/gcroots/auto
+
+        [ -d "$gcroots_dir" ] || exit 0
+
+        for link in "$gcroots_dir"/*; do
+          [ -L "$link" ] || continue
+          target=$(readlink -- "$link") || continue
+
+          case "$target" in
+            /tmp/*) ;;
+            *) continue ;;
+          esac
+
+          [ -L "$target" ] || continue
+          store_path=$(readlink -- "$target") || continue
+
+          case "$store_path" in
+            /nix/store/*) ;;
+            *) continue ;;
+          esac
+
+          mtime=$(stat -c %Y -- "$target") || continue
+          age=$((now - mtime))
+          if [ "$age" -gt "$max_age" ]; then
+            echo "Removing stale /tmp GC root ($((age / 86400))d old): $target -> $store_path"
+            rm -f -- "$target" "$link"
+          fi
+        done
+      '';
+    }
+  );
+
   # Systemd boot
   # boot.loader.systemd-boot.enable = true;
   # boot.loader.efi.canTouchEfiVariables = true;
