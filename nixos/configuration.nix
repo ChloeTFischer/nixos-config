@@ -262,6 +262,13 @@
     cowork.kvmUsers = [ "pengl" ];
   };
 
+  # Prevent Claude Code from deleting session transcripts older than 30 days
+  # (minimum valid value is 1; 0 is rejected). Using managed-settings.json keeps
+  # ~/.claude/settings.json writable for interactive changes.
+  environment.etc."claude-code/managed-settings.json".text = builtins.toJSON {
+    cleanupPeriodDays = 36500;
+  };
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
