@@ -43,7 +43,6 @@ in
     overlays = [
       outputs.overlays.additions
       outputs.overlays.modifications
-      outputs.overlays.unstable-packages
       inputs.claude-code-nix.overlays.default
       inputs.antigravity-nix.overlays.default
     ];
@@ -51,7 +50,6 @@ in
       allowUnfree = true;
 
       permittedInsecurePackages = [
-        "ventoy-qt5-1.1.12"
         "libsoup-2.74.3"
         "pnpm-10.29.2"
       ];
@@ -87,7 +85,6 @@ in
     graphviz
     skim # file fuzzy finder
     fd # fast find, needed by the Ulauncher Find extension
-    texliveFull
     scenebuilder
     bruno
     freecad
@@ -118,13 +115,12 @@ in
     zapzap # (Whatsapp)
 
     # Coding
-    git
     sublime-merge # git gui
     diff-so-fancy # better git diffs in terminal
     gh
-    unstable.vscode
+    vscode
     micro # cli text editor
-    jetbrains.idea
+    intellij-idea
     jetbrains-toolbox
     nixd # Nix LSP
 
@@ -143,7 +139,6 @@ in
     z3
     pkg-config
     cairo
-    gtk3
 
     # Rocq
     rocq-core
@@ -170,7 +165,6 @@ in
     steam-run
 
     # AI
-    ollama
     opencode
     claude-code
     claude-monitor
@@ -198,11 +192,9 @@ in
     tree
     warp-terminal
     wezterm # Terminal
-    eza # Smart ls replacement
     ulauncher
     nerd-fonts.jetbrains-mono
     font-awesome
-    pay-respects
     qdirstat # disk space viewer
     trashy # command line trash
     undollar # Removes dollar signs when pasted

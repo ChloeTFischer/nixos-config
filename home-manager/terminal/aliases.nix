@@ -8,7 +8,7 @@
   programs.zsh = {
     shellAliases = {
       # Shell
-      ls = "exa --icons";
+      ls = "eza --icons";
       rzsh = "source ~/.zshrc";
       count = "find . -type f | wc -l";
 
@@ -29,19 +29,18 @@
       ec = "code ~/Documents/nix-config/nixos/configuration.nix";
       ecd = "code ~/Documents/nix-config";
       eh = "code ~/Documents/nix-config/home-manager/home.nix";
-      ea = "code ~/Documents/nix-config/home-manager/aliases.nix";
+      ea = "code ~/Documents/nix-config/home-manager/terminal/aliases.nix";
 
       # Format all nix files
-      nfmt = "nix fmt ./";
+      nfmt = "nix fmt ~/Documents/nix-config";
 
       #system
       hibernate = "sudo systemctl hibernate";
       bye = "shutdown -r now";
-      hg = "history | grep $1";
       fixaudio = "amixer -c 0 cset numid=3 on";
       redisplay = "sudo systemctl restart display-manager";
       reloadniri = "niri msg action load-config-file";
-      syncniri = "(cd home-manager/desktop/niri && python ./sync-from-gui.py)";
+      syncniri = "(cd ~/Documents/nix-config/home-manager/desktop/niri && python ./sync-from-gui.py)";
 
       #git
       gl = "git log --oneline";
@@ -82,6 +81,11 @@
       # Rebuild both
       ra() {
         rs && rh
+      }
+
+      # Search shell history
+      hg() {
+        history | grep "$@"
       }
 
       # Git helper functions

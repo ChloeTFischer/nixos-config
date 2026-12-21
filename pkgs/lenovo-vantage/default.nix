@@ -7,7 +7,7 @@
   fetchFromGitHub,
   makeWrapper,
   zenity,
-  xorg,
+  xinput,
   networkmanager,
   pulseaudio,
   polkit,
@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
   buildInputs = [
     bash
     zenity
-    xorg.xinput
+    xinput
     networkmanager
     pulseaudio
     polkit
@@ -52,7 +52,7 @@ stdenv.mkDerivation rec {
           --prefix PATH : ${
             lib.makeBinPath [
               zenity
-              xorg.xinput
+              xinput
               networkmanager
               pulseaudio
               polkit

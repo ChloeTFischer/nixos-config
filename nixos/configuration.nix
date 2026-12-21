@@ -21,7 +21,6 @@
       # Add overlays your own flake exports (from overlays and pkgs dir):
       outputs.overlays.additions
       outputs.overlays.modifications
-      outputs.overlays.unstable-packages
 
       # You can also add overlays exported from other flakes:
       # neovim-nightly-overlay.overlays.default
@@ -190,7 +189,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # Use `pw-jack <app>` instead of `jack.enable = true` (deprecated due to global LD_LIBRARY_PATH)
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
 

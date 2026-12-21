@@ -117,7 +117,7 @@ def main():
     programs.waybar.enable = lib.mkForce false;
     
     # Install noctalia package
-    home.packages = [ inputs.noctalia.packages.${{pkgs.system}}.default ];
+    home.packages = [ inputs.noctalia.packages.${{pkgs.stdenv.hostPlatform.system}}.default ];
 
     # Noctalia settings template
     home.file.".config/noctalia/settings.json.template" = {{
