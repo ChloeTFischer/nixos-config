@@ -299,6 +299,7 @@
       isNormalUser = true;
       openssh.authorizedKeys.keys = [
         "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIBq0eyCedZ/d613P51SifYZjPC6yfD2s5/a5onx/i9Co pengl@penglaptop"
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIB9FtTR8DDOJEySgnQpAm8hc0FVqLzkJqcgo7TDu9OM2 pengl@penglpc"
       ];
       shell = pkgs.zsh;
       extraGroups = [
