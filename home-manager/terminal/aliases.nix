@@ -9,7 +9,7 @@
     shellAliases = {
       # Shell
       ls = "eza --icons";
-      rzsh = "source ~/.zshrc";
+      rzsh = "exec zsh";
       count = "find . -type f | wc -l";
 
       #Jump
