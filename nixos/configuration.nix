@@ -376,6 +376,11 @@
   #   };
   # };
 
+  # Flatpak for unfree desktop apps that don't have official Hydra binary
+  # cache builds (e.g. Bambu Studio, Lunar Client) so they don't compile from
+  # source or stall rebuilds on slow upstream fetches.
+  services.flatpak.enable = true;
+
   services.tailscale.enable = true;
 
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion

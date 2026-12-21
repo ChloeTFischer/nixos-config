@@ -88,7 +88,7 @@ in
     scenebuilder
     bruno
     freecad
-    bambu-studio
+    # bambu-studio # moved to Flatpak (com.bambulab.BambuStudio) -- unfree, so Hydra doesn't cache it and every bump compiles C++ from source
 
     # Media editing
     krita
@@ -159,7 +159,7 @@ in
 
     # Gaming
     prismlauncher
-    lunar-client
+    # lunar-client # moved to Flatpak (com.lunarclient.LunarClient) -- unfree, so rebuilds fetch the AppImage directly from Lunar's CDN
     protonup-ng
     heroic
     steam-run
