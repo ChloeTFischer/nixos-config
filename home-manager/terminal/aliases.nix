@@ -83,6 +83,17 @@
         rs && rh
       }
 
+      # Block sleep until Ctrl-C, or for a set time: awake | awake 30m | awake 1h 30m
+      awake() {
+        if [[ $# -eq 0 ]]; then
+          echo "Blocking sleep until Ctrl-C"
+          systemd-inhibit --what=sleep:idle:handle-lid-switch --who=awake --why="awake" sleep infinity
+        else
+          echo "Blocking sleep for $*"
+          systemd-inhibit --what=sleep:idle:handle-lid-switch --who=awake --why="awake" sleep "$@"
+        fi
+      }
+
       # Search shell history
       hg() {
         history | grep "$@"
