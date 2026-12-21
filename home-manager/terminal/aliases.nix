@@ -94,6 +94,12 @@
         fi
       }
 
+      # List saved ssh host aliases (from ~/.ssh/config and its Includes, wildcards skipped)
+      sshlist() {
+        awk 'tolower($1) == "host" { for (i = 2; i <= NF; i++) if ($i !~ /[*?!]/) print $i }' \
+          ~/.ssh/config ~/.ssh/config.local 2>/dev/null | sort -u
+      }
+
       # Search shell history
       hg() {
         history | grep "$@"
