@@ -13,8 +13,8 @@
       count = "find . -type f | wc -l";
 
       #Jump
-      jc = "cd ~/Documents/nix-config";
-      jh = "cd ~/Documents/nix-config/home-manager";
+      jc = "cd ~/Config/nix";
+      jh = "cd ~/Config/nix/home-manager";
       jd = "cd ~/Dropbox";
       j4414 = "jd; cd cs4414";
       j3110 = "jd; cd cs3110";
@@ -26,13 +26,13 @@
       jcfc = "jcuair; cd cs-frontend";
 
       #Edit
-      ec = "code ~/Documents/nix-config/nixos/configuration.nix";
-      ecd = "code ~/Documents/nix-config";
-      eh = "code ~/Documents/nix-config/home-manager/home.nix";
-      ea = "code ~/Documents/nix-config/home-manager/terminal/aliases.nix";
+      ec = "code ~/Config/nix/nixos/configuration.nix";
+      ecd = "code ~/Config/nix";
+      eh = "code ~/Config/nix/home-manager/home.nix";
+      ea = "code ~/Config/nix/home-manager/terminal/aliases.nix";
 
       # Format all nix files
-      nfmt = "nix fmt ~/Documents/nix-config";
+      nfmt = "nix fmt ~/Config/nix";
 
       #system
       hibernate = "sudo systemctl hibernate";
@@ -40,7 +40,7 @@
       fixaudio = "amixer -c 0 cset numid=3 on";
       redisplay = "sudo systemctl restart display-manager";
       reloadniri = "niri msg action load-config-file";
-      syncniri = "(cd ~/Documents/nix-config/home-manager/desktop/niri && python ./sync-from-gui.py)";
+      syncniri = "(cd ~/Config/nix/home-manager/desktop/niri && python ./sync-from-gui.py)";
 
       #git
       gl = "git log --oneline";
@@ -70,12 +70,12 @@
     initContent = ''
       # Dynamic NixOS rebuild
       rs() {
-        (cd ~/Documents/nix-config && nix fmt ./ && gaa) && nh os switch "$@"
+        (cd ~/Config/nix && nix fmt ./ && gaa) && nh os switch "$@"
       }
 
       # Dynamic home-manager rebuild
       rh() {
-        (cd ~/Documents/nix-config && nix fmt ./ && gaa) && nh home switch "$@"
+        (cd ~/Config/nix && nix fmt ./ && gaa) && nh home switch "$@"
       }
 
       # Rebuild both

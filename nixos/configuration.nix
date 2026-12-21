@@ -107,7 +107,7 @@
   # timer can only touch the latter).
   programs.nh = {
     enable = true;
-    flake = "/home/pengl/Documents/nix-config";
+    flake = "/home/pengl/Config/nix";
     clean = {
       enable = true;
       extraArgs = "--keep 5 --keep-since 7d";
@@ -172,7 +172,7 @@
       enable = true;
       efiSupport = true;
       device = "nodev";
-      #      theme = "/home/pengl/Documents/nix-config/themes/grub/CelesteGRUB1440p";
+      #      theme = "/home/pengl/Config/nix/themes/grub/CelesteGRUB1440p";
       useOSProber = false;
       # Host-specific "Windows" chainload entries (each machine's Windows ESP
       # has a different filesystem UUID) live in hosts/<host>/configuration.nix
