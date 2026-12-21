@@ -8,8 +8,8 @@
   programs.zsh = {
     shellAliases = {
       # Shell
-      ls = "exa --icons";
-      rzsh = "source ~/.zshrc";
+      ls = "eza --icons";
+      rzsh = "exec zsh";
       count = "find . -type f | wc -l";
 
       #Jump
@@ -29,19 +29,18 @@
       ec = "code ~/Documents/nix-config/nixos/configuration.nix";
       ecd = "code ~/Documents/nix-config";
       eh = "code ~/Documents/nix-config/home-manager/home.nix";
-      ea = "code ~/Documents/nix-config/home-manager/aliases.nix";
+      ea = "code ~/Documents/nix-config/home-manager/terminal/aliases.nix";
 
       # Format all nix files
-      nfmt = "nix fmt ./";
+      nfmt = "nix fmt ~/Documents/nix-config";
 
       #system
       hibernate = "sudo systemctl hibernate";
       bye = "shutdown -r now";
-      hg = "history | grep $1";
       fixaudio = "amixer -c 0 cset numid=3 on";
       redisplay = "sudo systemctl restart display-manager";
       reloadniri = "niri msg action load-config-file";
-      syncniri = "(cd home-manager/desktop/niri && python ./sync-from-gui.py)";
+      syncniri = "(cd ~/Documents/nix-config/home-manager/desktop/niri && python ./sync-from-gui.py)";
 
       #git
       gl = "git log --oneline";
@@ -69,30 +68,24 @@
     };
 
     initContent = ''
-      # Function to get current hostname for flake configuration
-      get_flake_host() {
-        local hostname=$(hostname)
-        echo "$hostname"
-      }
-
       # Dynamic NixOS rebuild
       rs() {
-        local host=$(get_flake_host)
-        (cd ~/Documents/nix-config && nix fmt ./; gaa)
-        sudo nixos-rebuild switch --flake ~/Documents/nix-config#$host
+        (cd ~/Documents/nix-config && nix fmt ./ && gaa) && nh os switch "$@"
       }
 
       # Dynamic home-manager rebuild
       rh() {
-        local host=$(get_flake_host)
-        (cd ~/Documents/nix-config && nix fmt ./; gaa)
-        home-manager switch --flake ~/Documents/nix-config#pengl@$host
+        (cd ~/Documents/nix-config && nix fmt ./ && gaa) && nh home switch "$@"
       }
 
       # Rebuild both
       ra() {
-        rs
-        rh
+        rs && rh
+      }
+
+      # Search shell history
+      hg() {
+        history | grep "$@"
       }
 
       # Git helper functions

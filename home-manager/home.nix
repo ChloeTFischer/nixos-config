@@ -43,14 +43,13 @@ in
     overlays = [
       outputs.overlays.additions
       outputs.overlays.modifications
-      outputs.overlays.unstable-packages
-      inputs.claude-desktop.overlays.default
+      inputs.claude-code-nix.overlays.default
+      inputs.antigravity-nix.overlays.default
     ];
     config = {
       allowUnfree = true;
 
       permittedInsecurePackages = [
-        "ventoy-qt5-1.1.12"
         "libsoup-2.74.3"
         "pnpm-10.29.2"
       ];
@@ -86,11 +85,10 @@ in
     graphviz
     skim # file fuzzy finder
     fd # fast find, needed by the Ulauncher Find extension
-    texliveFull
     scenebuilder
     bruno
     freecad
-    bambu-studio
+    # bambu-studio # moved to Flatpak (com.bambulab.BambuStudio) -- unfree, so Hydra doesn't cache it and every bump compiles C++ from source
 
     # Media editing
     krita
@@ -117,13 +115,12 @@ in
     zapzap # (Whatsapp)
 
     # Coding
-    git
     sublime-merge # git gui
     diff-so-fancy # better git diffs in terminal
     gh
-    unstable.vscode
+    vscode
     micro # cli text editor
-    jetbrains.idea
+    intellij-idea
     jetbrains-toolbox
     nixd # Nix LSP
 
@@ -142,7 +139,6 @@ in
     z3
     pkg-config
     cairo
-    gtk3
 
     # Rocq
     rocq-core
@@ -163,17 +159,18 @@ in
 
     # Gaming
     prismlauncher
-    lunar-client
+    # lunar-client # moved to Flatpak (com.lunarclient.LunarClient) -- unfree, so rebuilds fetch the AppImage directly from Lunar's CDN
     protonup-ng
     heroic
     steam-run
 
     # AI
-    ollama
     opencode
     claude-code
     claude-monitor
-    claude-desktop
+    google-antigravity
+    google-antigravity-ide
+    google-antigravity-cli
     czkawka
 
     # Remote access
@@ -195,11 +192,9 @@ in
     tree
     warp-terminal
     wezterm # Terminal
-    eza # Smart ls replacement
     ulauncher
     nerd-fonts.jetbrains-mono
     font-awesome
-    pay-respects
     qdirstat # disk space viewer
     trashy # command line trash
     undollar # Removes dollar signs when pasted

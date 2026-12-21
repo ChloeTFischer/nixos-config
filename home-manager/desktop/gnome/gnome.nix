@@ -6,7 +6,6 @@
 }:
 {
   home.packages = with pkgs; [
-    gnome-tweaks
     gnomeExtensions.appindicator
     gnomeExtensions.color-picker
     gnomeExtensions.window-calls
@@ -19,7 +18,7 @@
       # window-calls (needed by the Ulauncher window switcher) lags behind new
       # GNOME Shell versions and is otherwise marked OUT OF DATE and not loaded.
       disable-extension-version-validation = true;
-      enabled-extensions = with pkgs.gnomeExtensions; [
+      enabled-extensions = [
         "touchx@neuromorph"
         "appindicatorsupport@rgcjonas.gmail.com"
         "window-calls@domandoman.xyz"
@@ -29,6 +28,49 @@
     # Replaces ddterm's default F12, which collides with browser devtools.
     "com/github/amezin/ddterm" = {
       ddterm-toggle-hotkey = [ "<Super>t" ];
+
+      # Appearance mirroring home-manager/terminal/wezterm.lua (Tokyo Night,
+      # JetBrainsMono Nerd Font 12, opaque background, top tab bar, steady block
+      # cursor). Not mirrorable: per-tab custom colors (only theme-variant).
+      theme-variant = "dark";
+      use-theme-colors = false;
+      foreground-color = "#c0caf5";
+      background-color = "#1a1b26";
+      cursor-colors-set = true;
+      cursor-background-color = "#c0caf5";
+      cursor-foreground-color = "#1a1b26";
+      highlight-colors-set = true;
+      highlight-background-color = "#283457";
+      highlight-foreground-color = "#c0caf5";
+      palette = [
+        "#15161e"
+        "#f7768e"
+        "#9ece6a"
+        "#e0af68"
+        "#7aa2f7"
+        "#bb9af7"
+        "#7dcfff"
+        "#a9b1d6"
+        "#414868"
+        "#f7768e"
+        "#9ece6a"
+        "#e0af68"
+        "#7aa2f7"
+        "#bb9af7"
+        "#7dcfff"
+        "#c0caf5"
+      ];
+      transparent-background = false;
+      background-opacity = 1.0;
+
+      use-system-font = false;
+      custom-font = "JetBrainsMono Nerd Font Regular 12";
+
+      tab-policy = "always";
+      tab-position = "top";
+
+      cursor-shape = "block";
+      cursor-blink-mode = "off";
 
       # In-terminal shortcuts mirroring home-manager/terminal/wezterm.lua (plus
       # the wezterm defaults that config doesn't override, e.g. Ctrl+Shift+C/V).

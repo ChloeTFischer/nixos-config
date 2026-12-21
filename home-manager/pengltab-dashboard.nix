@@ -8,6 +8,7 @@
   systemd.user.services.pengltab-dashboard = {
     Unit = {
       Description = "Static server for the pengltab new-tab dashboard";
+      ConditionPathExists = "%h/Projects/pengltab/dashboard-app/serve.py";
     };
     Service = {
       ExecStart = "${pkgs.python3}/bin/python3 %h/Projects/pengltab/dashboard-app/serve.py %h/Projects/pengltab/dashboard-app/dist 4173";

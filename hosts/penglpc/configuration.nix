@@ -23,6 +23,19 @@
     }
   ];
 
+  # penglpc has 15 GiB RAM (6C/12T Ryzen 5 5600X) plus always-on Docker,
+  # Seafile, and MariaDB services, so tighten the shared build defaults from
+  # nixos/configuration.nix to leave headroom for the desktop session.
+  nix.settings = {
+    max-jobs = 2;
+    cores = 4;
+  };
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryHigh = "45%";
+    MemoryMax = "55%";
+    MemorySwapMax = "1G";
+  };
+
   # Windows dual-boot: chainload from this machine's own Windows ESP
   # (nvme0n1p1, confirmed to hold EFI/Microsoft/Boot/bootmgfw.efi).
   boot.loader.grub.extraEntries = ''

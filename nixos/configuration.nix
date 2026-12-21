@@ -12,6 +12,7 @@
   # You can import other NixOS modules here
   imports = [
     ./desktop/default.nix
+    inputs.claude-desktop.nixosModules.default
   ];
 
   nixpkgs = {
@@ -20,7 +21,6 @@
       # Add overlays your own flake exports (from overlays and pkgs dir):
       outputs.overlays.additions
       outputs.overlays.modifications
-      outputs.overlays.unstable-packages
 
       # You can also add overlays exported from other flakes:
       # neovim-nightly-overlay.overlays.default
@@ -59,8 +59,17 @@
         # let up to nproc derivations each run make -j$(nproc); one big C++
         # build like bambu-studio then spawns ~22 g++ processes and exhausts
         # RAM. 4 x 6 keeps a single heavy build at roughly 6-15 GB.
-        max-jobs = 4;
-        cores = 6;
+        max-jobs = lib.mkDefault 4;
+        cores = lib.mkDefault 6;
+        # Official NixOS CUDA binary cache (replaced cuda-maintainers.cachix.org)
+        # so unfree CUDA packages like ollama-cuda and CUDA deps don't compile
+        # from source. Kept via extra-* so cache.nixos.org stays first.
+        extra-substituters = [
+          "https://cache.nixos-cuda.org"
+        ];
+        extra-trusted-public-keys = [
+          "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
+        ];
       };
       # Builds yield CPU and disk to the desktop instead of competing with it.
       daemonCPUSchedPolicy = "batch";
@@ -78,13 +87,20 @@
 
   # Hard memory ceiling for everything nix-daemon spawns (builds run in its
   # cgroup). Above MemoryHigh the kernel throttles and reclaims inside that
-  # cgroup only; at MemoryMax the build is OOM-killed and fails cleanly
-  # instead of swapping the whole session into a freeze. Percentages are of
-  # physical RAM, so this scales per host.
+  # cgroup only; at MemoryMax + MemorySwapMax the build is OOM-killed and
+  # fails cleanly instead of swapping the whole session into a freeze.
+  # Percentages are of physical RAM, so hosts with less headroom can override
+  # these defaults (see hosts/penglpc/configuration.nix).
   systemd.services.nix-daemon.serviceConfig = {
-    MemoryHigh = "60%";
-    MemoryMax = "75%";
+    MemoryHigh = lib.mkDefault "60%";
+    MemoryMax = lib.mkDefault "75%";
+    MemorySwapMax = lib.mkDefault "1G";
   };
+
+  # Safety net for runaway memory usage outside nix-daemon (browsers, IDEs,
+  # games). Kills a single offending process before swap thrashing freezes the
+  # desktop, instead of systemd-oomd killing an entire user slice.
+  services.earlyoom.enable = true;
 
   # Nix garbage collection. Runs `nh clean all` as root on a weekly timer, so
   # it prunes system generations as well as user/home-manager ones (a user-level
@@ -173,7 +189,7 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-    jack.enable = true;
+    # Use `pw-jack <app>` instead of `jack.enable = true` (deprecated due to global LD_LIBRARY_PATH)
     # If you want to use JACK applications, uncomment this
     #jack.enable = true;
 
@@ -198,13 +214,19 @@
   programs.firefox.enable = true;
   programs.zsh.enable = true;
 
+  # Official Claude desktop app (Chat, Cowork micro-VM sandbox, Claude Code)
+  programs.claude-desktop = {
+    enable = true;
+    cowork.kvmUsers = [ "pengl" ];
+  };
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     #  wget
     git
     mangohud
-    nvtopPackages.full
+    nvtop
     keyd
     # Audio tools moved to yoga-pro-9i-audio.nix module
 
@@ -353,6 +375,11 @@
   #     hostname = "0.0.0.0";
   #   };
   # };
+
+  # Flatpak for unfree desktop apps that don't have official Hydra binary
+  # cache builds (e.g. Bambu Studio, Lunar Client) so they don't compile from
+  # source or stall rebuilds on slow upstream fetches.
+  services.flatpak.enable = true;
 
   services.tailscale.enable = true;
 
