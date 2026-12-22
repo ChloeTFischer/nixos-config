@@ -32,6 +32,7 @@ in
 {
   imports = [
     ./terminal/aliases.nix
+    ./terminal/offlinechrome.nix
     ./terminal/pengl-zsh.nix
     ./launcher/ulauncher.nix
     ./desktop/default.nix
@@ -278,6 +279,10 @@ in
 
       core = {
         fsmonitor = true;
+        # Seafile's client misses files created by hard link (git's default for
+        # new objects), so synced repos broke with "bad object HEAD" on the
+        # other host. It does notice renames.
+        createObject = "rename";
         pager = "diff-so-fancy | less --tabs=4 -RF"; # Add this
       };
 

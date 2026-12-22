@@ -11,6 +11,7 @@
     ./hardware-configuration.nix
     ./seafile.nix
     ./photos.nix
+    ./pengltab-serve.nix
   ];
 
   networking.hostName = "penglpc";
