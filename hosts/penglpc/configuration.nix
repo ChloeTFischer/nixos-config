@@ -10,6 +10,7 @@
   imports = [
     ./hardware-configuration.nix
     ./seafile.nix
+    ./photos.nix
   ];
 
   networking.hostName = "penglpc";
