@@ -1,5 +1,12 @@
-{ ... }:
+# Archived 2026-12-22, when the local models were removed. Not imported by
+# anything. To bring OpenCode back:
+#   1. Move this file to home-manager/ and add it to the imports in home.nix.
+#   2. Restore the models it uses in `services.ollama.loadModels`
+#      (nixos/configuration.nix), or point it at a different provider.
+{ pkgs, ... }:
 {
+  home.packages = [ pkgs.opencode ];
+
   # Local models are served by the system-wide `services.ollama` (see
   # nixos/configuration.nix), which declaratively pulls the models listed
   # below via `services.ollama.loadModels`. Selected from a 10-model

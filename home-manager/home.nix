@@ -35,7 +35,6 @@ in
     ./terminal/pengl-zsh.nix
     ./launcher/ulauncher.nix
     ./desktop/default.nix
-    ./opencode.nix
     ./pengltab-dashboard.nix
   ];
 
@@ -165,7 +164,6 @@ in
     steam-run
 
     # AI
-    opencode
     claude-code
     claude-monitor
     google-antigravity
