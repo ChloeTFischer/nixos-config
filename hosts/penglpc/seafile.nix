@@ -156,7 +156,7 @@
 
   systemd.tmpfiles.rules = [
     "d /var/lib/seafile-data 0750 root root -"
-    "d /var/lib/seafile-data/mysql 0750 root root -"
+    "d /var/lib/seafile-data/mysql 0750 999 999 -"
     "d /var/lib/seafile-data/seafile 0750 root root -"
   ];
 
