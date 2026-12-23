@@ -416,6 +416,11 @@
 
   services.tailscale.enable = true;
 
+  # Per-link DNS, so Tailscale (MagicDNS) and Proton VPN can be up together.
+  # With plain resolvconf, Tailscale owns resolv.conf and forwards lookups to
+  # Proton's DNS server outside the tunnel, where it is unreachable.
+  services.resolved.enable = true;
+
   # https://nixos.wiki/wiki/FAQ/When_do_I_update_stateVersion
   system.stateVersion = "25.11";
 }

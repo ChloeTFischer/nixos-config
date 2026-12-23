@@ -75,6 +75,7 @@ in
     nixos-generators # build nix iso from current config
     nix-search-cli # search nix packages
     qbittorrent-enhanced
+    proton-vpn # GUI; leave its kill switch off, it can cut off Tailscale
     parabolic # video downloader
     # anki # flashcards -- broken build in nixpkgs as of 2026-11-07 (anki-26.09.4 aqt build tries to hit pypi.org in sandbox)
     diffutils # diff command
@@ -232,6 +233,17 @@ in
   # to seafile-client's own unwrapped share/applications/*.desktop and
   # crashing the same way.
   xdg.dataFile."applications/com.seafile.seafile-applet.desktop".text = seafileAppletDesktopEntry;
+
+  # Open Proton VPN in the tray on login. It does not connect by itself: the
+  # app only offers auto connect on paid plans.
+  xdg.configFile."autostart/proton.vpn.app.gtk.desktop".text = ''
+    [Desktop Entry]
+    Type=Application
+    Name=Proton VPN
+    Icon=proton-vpn-logo
+    Exec=${pkgs.proton-vpn}/bin/protonvpn-app --start-minimized
+    Terminal=false
+  '';
 
   #direnv
   programs.direnv = {
