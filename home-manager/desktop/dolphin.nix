@@ -28,6 +28,7 @@ in
     pkgs.kdePackages.kio-extras # trash:/, network:/, mtp:/, sftp:/ and thumbnailers
     pkgs.kdePackages.ffmpegthumbs # video thumbnails
     pkgs.kdePackages.kdegraphics-thumbnailers # PDF/SVG/raw-image thumbnails
+    pkgs.kdePackages.kimageformats # HEIC/HEIF, AVIF, JXL etc. thumbnails
     pkgs.kdePackages.qtsvg # SVG previews
   ];
 
