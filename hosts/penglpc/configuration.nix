@@ -11,6 +11,7 @@
     ./hardware-configuration.nix
     ./seafile.nix
     ./photos.nix
+    ./run-stop.nix
     ./pengltab-serve.nix
   ];
 

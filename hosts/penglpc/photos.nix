@@ -1,55 +1,22 @@
 # iPhone photo library on SecondaryHD, viewed with Immich over Tailscale.
 #
-#   photos-start               start Immich, wait until it answers
-#   photos-start --overnight   same, but skip the next 3 AM automatic stop
-#   photos-stop                stop Immich and free its memory
+#   run photo               start Immich, wait until it answers
+#   run photo --overnight   same, but skip the next 3 AM automatic stop
+#   stop photo              stop Immich and free its memory
+#
+# Those commands are defined in run-stop.nix.
 #
 # The photos are plain files on an exFAT drive shared with Windows. Immich
 # only indexes them; its database and previews live on the SSD.
 {
   config,
   lib,
-  pkgs,
   ...
 }:
 let
   drive = "/mnt/secondaryhd";
   sftpRoot = "/srv/photosync";
   port = 2283;
-
-  photos-start = pkgs.writeShellApplication {
-    name = "photos-start";
-    runtimeInputs = [
-      pkgs.curl
-      config.systemd.package
-    ];
-    text = ''
-      if [ "''${1:-}" = "--overnight" ]; then
-        touch /run/photos/keep-running
-      fi
-      systemctl --no-ask-password start photos.target
-      echo "Starting Immich..."
-      for _ in $(seq 90); do
-        if curl -fs http://localhost:${toString port}/api/server/ping >/dev/null; then
-          echo "Ready: http://penglpc:${toString port}"
-          exit 0
-        fi
-        sleep 2
-      done
-      echo "Immich did not answer in 3 minutes. See: journalctl -u immich-server" >&2
-      exit 1
-    '';
-  };
-
-  photos-stop = pkgs.writeShellApplication {
-    name = "photos-stop";
-    runtimeInputs = [ config.systemd.package ];
-    text = ''
-      rm -f /run/photos/keep-running
-      systemctl --no-ask-password stop photos.target
-      echo "Immich stopped."
-    '';
-  };
 in
 {
   # --- Drive ----------------------------------------------------------------
@@ -147,11 +114,6 @@ in
     MemoryMax = "6G";
   };
 
-  environment.systemPackages = [
-    photos-start
-    photos-stop
-  ];
-
   # Let pengl start and stop only this target without a password (also over ssh).
   security.polkit.extraConfig = ''
     polkit.addRule(function(action, subject) {
@@ -164,7 +126,7 @@ in
     });
   '';
 
-  # Stop at 3 AM unless photos-start --overnight asked to skip that night.
+  # Stop at 3 AM unless `run photo --overnight` asked to skip that night.
   systemd.services.photos-autostop = {
     description = "Stop Immich overnight";
     serviceConfig.Type = "oneshot";
