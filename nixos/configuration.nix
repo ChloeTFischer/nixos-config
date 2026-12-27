@@ -13,6 +13,7 @@
   imports = [
     ./desktop/default.nix
     inputs.claude-desktop.nixosModules.default
+    inputs.daylog.nixosModules.default
   ];
 
   nixpkgs = {

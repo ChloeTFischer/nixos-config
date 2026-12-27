@@ -2,6 +2,7 @@
 {
   imports = [
     inputs.niri-flake.homeModules.niri
+    inputs.daylog.homeModules.default
     ./mime.nix
     ./firefox.nix
     ./qt.nix

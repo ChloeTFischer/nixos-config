@@ -26,6 +26,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Activity tracker. After changing it: nix flake update daylog
+    daylog.url = "path:/home/pengl/Projects/daylog";
+
     # Google Antigravity
     antigravity-nix = {
       url = "github:jacopone/antigravity-nix";
