@@ -11,6 +11,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -23,6 +24,7 @@ in
   # exFAT has no Unix permissions, so ownership is set for the whole mount:
   # pengl owns everything, and the photos group (Immich, PhotoSync) can write.
   # nofail: still boot if the drive is missing.
+  # automount: mount on first access instead of at boot.
   users.groups.photos.gid = 1500;
 
   fileSystems.${drive} = {
@@ -30,6 +32,7 @@ in
     fsType = "exfat";
     options = [
       "nofail"
+      "x-systemd.automount"
       "nosuid"
       "nodev"
       "uid=1000"
@@ -39,10 +42,28 @@ in
     ];
   };
 
+  # Spin down after 20 minutes without reads or writes (240 * 5 s, as in
+  # `hdparm -S`). udisks applies it when it starts.
+  services.udisks2.settings."ST1000DM010-2EP102-Z9ASWLDM.conf".ATA.StandbyTimeout = 240;
+
+  # The firmware spins every drive up at power-on; put this one back to sleep.
+  systemd.services.secondaryhd-standby = {
+    description = "Spin down SecondaryHD after boot";
+    wantedBy = [ "multi-user.target" ];
+    after = [ "udisks2.service" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      disk=/dev/disk/by-id/ata-ST1000DM010-2EP102_Z9ASWLDM
+      if [ -e "$disk" ]; then
+        ${lib.getExe pkgs.hdparm} -y "$disk"
+      fi
+    '';
+  };
+
   # Only creates missing folders, and only when the drive is really mounted.
   systemd.services.photo-folders = {
     description = "Create the photo folders on SecondaryHD";
-    wantedBy = [ "multi-user.target" ];
+    wantedBy = [ "mnt-secondaryhd.mount" ]; # not at boot, which would wake it
     unitConfig.RequiresMountsFor = [ drive ];
     serviceConfig = {
       Type = "oneshot";
@@ -157,6 +178,7 @@ in
     options = [
       "bind"
       "nofail"
+      "x-systemd.automount"
       "x-systemd.requires=photo-folders.service"
       "x-systemd.after=photo-folders.service"
     ];
