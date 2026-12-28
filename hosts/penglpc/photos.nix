@@ -51,7 +51,10 @@ in
     description = "Spin down SecondaryHD after boot";
     wantedBy = [ "multi-user.target" ];
     after = [ "udisks2.service" ];
-    serviceConfig.Type = "oneshot";
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true; # once per boot, not on every rebuild
+    };
     script = ''
       disk=/dev/disk/by-id/ata-ST1000DM010-2EP102_Z9ASWLDM
       if [ -e "$disk" ]; then
