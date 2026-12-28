@@ -63,18 +63,6 @@
         "type": "github"
       }
     },
-    "daylog": {
-      "locked": {
-        "lastModified": 1798444148,
-        "narHash": "sha256-uE+IRLcjnUmj4QG1dtfFVH+7jyTlZRpBeZGv7feKVHs=",
-        "path": "/home/pengl/Projects/daylog",
-        "type": "path"
-      },
-      "original": {
-        "path": "/home/pengl/Projects/daylog",
-        "type": "path"
-      }
-    },
     "flake-utils": {
       "inputs": {
         "systems": "systems"
@@ -256,7 +244,6 @@
         "antigravity-nix": "antigravity-nix",
         "claude-code-nix": "claude-code-nix",
         "claude-desktop": "claude-desktop",
-        "daylog": "daylog",
         "home-manager": "home-manager",
         "niri-flake": "niri-flake",
         "nixpkgs": "nixpkgs",
