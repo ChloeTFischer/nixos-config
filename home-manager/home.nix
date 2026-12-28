@@ -69,7 +69,7 @@ in
     google-chrome
     atac
     pandoc
-    libreoffice-qt
+    libreoffice # GTK build; libreoffice-qt fails upstream as of 2026-12-28 (PDF encryption test)
     gparted # disk partition changer
     # ventoy-full-qt # multi-iso disk creator
     nixos-generators # build nix iso from current config
@@ -99,7 +99,7 @@ in
     pdftk
     jellyfin-ffmpeg
     video-trimmer
-    footage # video editor
+    # footage # video editor -- broken build in nixpkgs as of 2026-12-28 (ashpd)
 
     # Media consumption
     spotify
@@ -189,6 +189,7 @@ in
 
     #Utilities/misc system
     zip
+    unzip
     tree
     warp-terminal
     wezterm # Terminal
@@ -295,6 +296,10 @@ in
         # new objects), so synced repos broke with "bad object HEAD" on the
         # other host. It does notice renames.
         createObject = "rename";
+        # Synced files get different inodes and ctimes on each host. Ignoring those
+        # stops git rewriting .git/index, which caused Seafile conflicts.
+        checkStat = "minimal";
+        trustctime = false;
         pager = "diff-so-fancy | less --tabs=4 -RF"; # Add this
       };
 

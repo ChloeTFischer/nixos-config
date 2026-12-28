@@ -65,8 +65,8 @@
     },
     "daylog": {
       "locked": {
-        "lastModified": 1798358973,
-        "narHash": "sha256-PmPOR81W0GaZD3XTmkv4EZ3Mr8Yt5+64GXNZHff9Uro=",
+        "lastModified": 1798432118,
+        "narHash": "sha256-bRfw9ly1x9e3JISVRb3ihPjruWCc4acor7gy+STTwY4=",
         "path": "/home/pengl/Projects/daylog",
         "type": "path"
       },

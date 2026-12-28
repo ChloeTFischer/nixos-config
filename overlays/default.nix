@@ -11,5 +11,8 @@
     # example = prev.example.overrideAttrs (oldAttrs: rec {
     # ...
     # });
+
+    # Remove once nixos-unstable includes nixpkgs commit b1ab9bf052
+    proton-vpn = prev.proton-vpn.overrideAttrs { dontCheckPythonMetadata = true; };
   };
 }

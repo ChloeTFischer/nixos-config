@@ -9,7 +9,16 @@
     gnomeExtensions.appindicator
     gnomeExtensions.color-picker
     gnomeExtensions.window-calls
-    gnomeExtensions.ddterm # drop-down terminal, toggled with Super+T (see dconf below)
+    # Drop-down terminal, toggled with Super+T (see dconf below). The added line
+    # makes a tap of Super alone hide it too; the overview still opens.
+    (gnomeExtensions.ddterm.overrideAttrs {
+      postPatch = ''
+        substituteInPlace ddterm/shell/extension.js --replace-fail \
+          "function bind_keys(settings, app_control, rollback) {" \
+          "function bind_keys(settings, app_control, rollback) {
+            global.display.connectObject('overlay-key', () => app_control.hide().catch(logError), app_control); rollback.push(() => global.display.disconnectObject(app_control));"
+      '';
+    })
     wmctrl
   ];
   dconf.settings = {

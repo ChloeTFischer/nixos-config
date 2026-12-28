@@ -68,14 +68,20 @@
     };
 
     initContent = ''
+      # Nix only sees files git knows about, so register new ones. Edits don't
+      # need staging, and skipping that avoids Seafile conflicts in .git/index.
+      _nixnew() {
+        git ls-files -z --others --exclude-standard | xargs -0 -r git add --intent-to-add --
+      }
+
       # Dynamic NixOS rebuild
       rs() {
-        (cd ~/Config/nix && nix fmt ./ && gaa) && nh os switch "$@"
+        (cd ~/Config/nix && nix fmt ./ && _nixnew) && nh os switch "$@"
       }
 
       # Dynamic home-manager rebuild
       rh() {
-        (cd ~/Config/nix && nix fmt ./ && gaa) && nh home switch "$@"
+        (cd ~/Config/nix && nix fmt ./ && _nixnew) && nh home switch "$@"
       }
 
       # Rebuild both

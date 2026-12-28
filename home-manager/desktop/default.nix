@@ -4,6 +4,7 @@
     inputs.niri-flake.homeModules.niri
     inputs.daylog.homeModules.default
     ./mime.nix
+    ./user-dirs.nix
     ./firefox.nix
     ./qt.nix
     ./dolphin.nix
