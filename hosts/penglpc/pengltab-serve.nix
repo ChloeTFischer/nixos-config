@@ -30,7 +30,12 @@ in
       Restart = "on-failure";
       RestartSec = 10;
     };
-    script = lib.concatStrings (
+    # `serve` fails outright until the backend is running, and a first failure
+    # here fails the whole nixos-rebuild activation even if a retry recovers.
+    script = ''
+      ${tailscale} wait --timeout=30s
+    ''
+    + lib.concatStrings (
       lib.mapAttrsToList (https: local: ''
         ${tailscale} serve --bg --yes --https=${https} http://127.0.0.1:${toString local}
       '') ports
