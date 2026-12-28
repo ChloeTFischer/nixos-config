@@ -9,13 +9,6 @@
     home-manager.url = "github:nix-community/home-manager/master";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    # Niri
-    niri-flake.url = "github:sodiboo/niri-flake";
-    niri-flake.inputs.nixpkgs.follows = "nixpkgs";
-
-    # Noctalia Shell
-    noctalia.url = "github:noctalia-dev/noctalia-shell";
-
     # Claude desktop app
     claude-desktop.url = "github:nmcbride/claude-desktop-nix";
     claude-desktop.inputs.nixpkgs.follows = "nixpkgs";

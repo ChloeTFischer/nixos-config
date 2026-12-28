@@ -39,8 +39,6 @@
       bye = "shutdown -r now";
       fixaudio = "amixer -c 0 cset numid=3 on";
       redisplay = "sudo systemctl restart display-manager";
-      reloadniri = "niri msg action load-config-file";
-      syncniri = "(cd ~/Config/nix/home-manager/desktop/niri && python ./sync-from-gui.py)";
 
       #git
       gl = "git log --oneline";
