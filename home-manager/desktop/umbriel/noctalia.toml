@@ -16,3 +16,13 @@ enabled = true
 timeout = 305
 action = "screen_off"
 enabled = true
+
+# The taskbar lists the current workspace's windows in their order on the strip.
+[bar.default]
+start = ["launcher", "wallpaper", "workspaces", "taskbar"]
+
+[widget.taskbar]
+type = "taskbar"
+only_active_workspace = true
+show_window_title = true
+window_title_max_width = 140

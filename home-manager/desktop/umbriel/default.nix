@@ -7,10 +7,11 @@
   xdg.configFile."umbriel/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Config/nix/home-manager/desktop/umbriel/umbriel.toml";
 
-  # Checked when building. The service is in nixos/desktop/umbriel.nix; do not
-  # turn on systemd.enable here, it would also start Noctalia in GNOME.
-  programs.noctalia = {
-    enable = true;
-    settings = ./noctalia.toml;
-  };
+  # Linked the same way. Check edits with `noctalia config validate`.
+  xdg.configFile."noctalia/config.toml".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/Config/nix/home-manager/desktop/umbriel/noctalia.toml";
+
+  # The service is in nixos/desktop/umbriel.nix; do not turn on systemd.enable
+  # here, it would also start Noctalia in GNOME.
+  programs.noctalia.enable = true;
 }
