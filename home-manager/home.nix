@@ -90,6 +90,8 @@ in
     bruno
     freecad
     # bambu-studio # moved to Flatpak (com.bambulab.BambuStudio) -- unfree, so Hydra doesn't cache it and every bump compiles C++ from source
+    fastfetch
+    hyfetch
 
     # Media editing
     krita
