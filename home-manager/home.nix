@@ -291,7 +291,9 @@ in
       init.defaultBranch = "main";
 
       core = {
-        fsmonitor = true;
+        # The file watcher saves per-host state in .git/index, so both hosts kept
+        # rewriting it and Seafile made conflict copies.
+        fsmonitor = false;
         # Seafile's client misses files created by hard link (git's default for
         # new objects), so synced repos broke with "bad object HEAD" on the
         # other host. It does notice renames.
