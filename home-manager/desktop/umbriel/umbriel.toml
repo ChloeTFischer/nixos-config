@@ -73,6 +73,8 @@ natural_scroll = true
 "Mod+V" = { action = "scratchpad-toggle terminal", repeat = false }
 "Mod+E" = { action = "spawn dolphin", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+D" = { action = "spawn vesktop", repeat = false }
+"Mod+A" = { action = "spawn claude-desktop", repeat = false }
 "Mod+Shift+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
 "Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
