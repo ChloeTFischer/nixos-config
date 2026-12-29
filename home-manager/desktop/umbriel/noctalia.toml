@@ -1,6 +1,10 @@
 [shell]
 polkit_agent = true
 
+# Same folder as GNOME's. The default is the Pictures folder itself.
+[shell.screenshot]
+directory = "~/Media/Pictures/Screenshots"
+
 [theme]
 builtin = "Tokyo-Night"
 # Noctalia would otherwise change GNOME's own light/dark setting.
