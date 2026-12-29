@@ -41,6 +41,26 @@ title_bar = "on"
 match.is_alone = true
 default_maximize = true
 
+# These apps let a little of the wallpaper through. The optimized blur shows
+# black there, because it misses skwd-wall's wallpaper.
+[[window_rule]]
+match.app_id = [
+  "^jetbrains-idea$",
+  "^code$",
+  "^vesktop$",
+  "^com[.]anthropic[.]Claude$",
+  "^org[.]kde[.]dolphin$",
+]
+opacity = 0.85
+blur_optimized = false
+# blur = false
+
+# WezTerm sets its own opacity in wezterm.lua, which keeps its text solid.
+[[window_rule]]
+match.app_id = ["^org[.]wezfurlong[.]wezterm$", "^wezterm-dropdown$"]
+blur_optimized = false
+# blur = false
+
 # The default spreads out the windows of every workspace.
 [overview.spread]
 all_workspaces = false

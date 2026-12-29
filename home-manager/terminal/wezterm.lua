@@ -23,7 +23,7 @@ config.font = wezterm.font('JetBrains Mono Nerd Font', { weight = 'Regular' })
 config.font_size = 12.0
 
 -- Window configuration
-config.window_background_opacity = 1.0
+config.window_background_opacity = 0.85
 config.window_decorations = "RESIZE"
 config.window_close_confirmation = 'NeverPrompt'
 config.scrollback_lines = 10000
