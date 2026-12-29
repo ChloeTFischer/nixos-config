@@ -35,6 +35,12 @@ default_position = { x = 0, y = 0, anchor = "top" }
 match.layout = "stacking"
 title_bar = "on"
 
+# A window fills the screen while it is the only column on its workspace, and
+# goes back to the default half width when another one opens.
+[[window_rule]]
+match.is_alone = true
+default_maximize = true
+
 [animation.scratchpad]
 dim = 0.0
 
