@@ -17,9 +17,21 @@ timeout = 305
 action = "screen_off"
 enabled = true
 
+# Noctalia downloads these itself and keeps them in ~/.local/state/noctalia.
+[plugins]
+enabled = ["noctalia/umbriel-companion", "luochen1990/niri-ribbon"]
+
 # The taskbar lists the current workspace's windows in their order on the strip.
 [bar.default]
-start = ["launcher", "wallpaper", "workspaces", "taskbar"]
+start = ["launcher", "wallpaper", "workspaces", "umbriel_companion", "ribbon", "taskbar"]
+
+# Shows the workspace's layout. Click for the layout and window panel.
+[widget.umbriel_companion]
+type = "noctalia/umbriel-companion:bar"
+
+# Shows which part of the strip is on screen.
+[widget.ribbon]
+type = "luochen1990/niri-ribbon:ribbon"
 
 [widget.taskbar]
 type = "taskbar"
