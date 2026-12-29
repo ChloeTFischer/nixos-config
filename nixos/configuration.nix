@@ -178,7 +178,7 @@
       # has a different filesystem UUID) live in hosts/<host>/configuration.nix
       # and get concatenated onto this via boot.loader.grub.extraEntries.
       extraEntries = ''
-        menuentry "UEFI Firmware Settings" {
+        menuentry "UEFI Firmware Settings" --class efi --class submenu {
           fwsetup
         }
       '';

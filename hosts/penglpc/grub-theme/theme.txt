@@ -1,0 +1,56 @@
+# Matrix theme for NixOS, 2560x1440.
+# Artwork from https://github.com/Chaussure-sous-tes-pieds/Cachyos-matrix-grub-theme,
+# with the CachyOS logo replaced by the NixOS snowflake.
+title-text: ""
+desktop-color: "#000000"
+
+# The list of entries under the picture.
++ boot_menu {
+  left = 50%-560
+  top = 1192
+  width = 1120
+  height = 212
+  item_font = "Matrix Mono Regular 28"
+  selected_item_font = "Matrix Mono Regular 28"
+  item_color = "#2f9e57"
+  selected_item_color = "#e8ffee"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 42
+  item_padding = 6
+  item_spacing = 4
+  icon_width = 1
+  icon_height = 1
+  item_icon_space = 0
+  scrollbar = false
+}
+
++ label {
+  id = "__timeout__"
+  left = 50%-560
+  top = 1402
+  width = 1120
+  height = 36
+  align = "center"
+  text = "%d"
+  font = "Matrix Mono Regular 28"
+  color = "#1d6b39"
+}
+
+# The picture. It is a second menu showing one entry at a time, where each
+# entry's icon (icons/<class>.png) fills the screen above the list.
++ boot_menu {
+  left = 50%-960
+  top = 120
+  width = 1920
+  height = 1060
+  item_font = "Matrix Mono Regular 28"
+  item_color = "#000000"
+  selected_item_color = "#000000"
+  icon_width = 1920
+  icon_height = 1060
+  item_height = 1060
+  item_padding = 0
+  item_spacing = 0
+  item_icon_space = 0
+  scrollbar = false
+}

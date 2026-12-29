@@ -1,0 +1,57 @@
+# penglaptop version of the Matrix theme, 3200x2000. The pictures come from
+# hosts/penglpc/grub-theme.
+# Artwork from https://github.com/Chaussure-sous-tes-pieds/Cachyos-matrix-grub-theme,
+# with the CachyOS logo replaced by the NixOS snowflake.
+title-text: ""
+desktop-color: "#000000"
+
+# The list of entries under the picture.
++ boot_menu {
+  left = 50%-700
+  top = 50%+590
+  width = 1400
+  height = 265
+  item_font = "Matrix Mono Regular 35"
+  selected_item_font = "Matrix Mono Regular 35"
+  item_color = "#2f9e57"
+  selected_item_color = "#e8ffee"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 52
+  item_padding = 8
+  item_spacing = 5
+  icon_width = 1
+  icon_height = 1
+  item_icon_space = 0
+  scrollbar = false
+}
+
++ label {
+  id = "__timeout__"
+  left = 50%-700
+  top = 50%+852
+  width = 1400
+  height = 45
+  align = "center"
+  text = "%d"
+  font = "Matrix Mono Regular 35"
+  color = "#1d6b39"
+}
+
+# The picture. It is a second menu showing one entry at a time, where each
+# entry's icon (icons/<class>.png) fills the screen above the list.
++ boot_menu {
+  left = 50%-1200
+  top = 50%-750
+  width = 2400
+  height = 1325
+  item_font = "Matrix Mono Regular 35"
+  item_color = "#000000"
+  selected_item_color = "#000000"
+  icon_width = 2400
+  icon_height = 1325
+  item_height = 1325
+  item_padding = 0
+  item_spacing = 0
+  item_icon_space = 0
+  scrollbar = false
+}

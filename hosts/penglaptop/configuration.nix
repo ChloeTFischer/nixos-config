@@ -20,8 +20,9 @@
   zramSwap.enable = true;
 
   # Windows dual-boot: chainload from this machine's own Windows ESP.
-  boot.loader.grub.extraEntries = ''
-    menuentry "Windows" {
+  # mkBefore lists it right after NixOS; the class picks the theme picture.
+  boot.loader.grub.extraEntries = lib.mkBefore ''
+    menuentry "Windows" --class windows {
       insmod part_gpt
       insmod fat
       insmod chain
@@ -29,6 +30,15 @@
       chainloader /EFI/Microsoft/Boot/bootmgfw.efi
     }
   '';
+
+  # Matrix boot menu: penglpc's pictures with a layout for this 3200x2000 screen.
+  boot.loader.grub = {
+    theme = pkgs.runCommand "matrix-grub-theme" { } ''
+      mkdir $out
+      cp -r ${../penglpc/grub-theme}/{icons,select_*.png} ${./grub-theme}/* $out/
+    '';
+    gfxmodeEfi = "3200x2000,auto";
+  };
 
   # NVIDIA specific configuration for penglaptop
   hardware.graphics = {

@@ -41,8 +41,10 @@
 
   # Windows dual-boot: chainload from this machine's own Windows ESP
   # (nvme0n1p1, confirmed to hold EFI/Microsoft/Boot/bootmgfw.efi).
-  boot.loader.grub.extraEntries = ''
-    menuentry "Windows" {
+  # mkBefore lists it right after NixOS, above the shared UEFI entry. The class
+  # picks the theme picture (icons/windows.png).
+  boot.loader.grub.extraEntries = lib.mkBefore ''
+    menuentry "Windows" --class windows {
       insmod part_gpt
       insmod fat
       insmod chain
@@ -50,6 +52,12 @@
       chainloader /EFI/Microsoft/Boot/bootmgfw.efi
     }
   '';
+
+  # Matrix boot menu
+  boot.loader.grub = {
+    theme = ./grub-theme;
+    gfxmodeEfi = "2560x1440,auto";
+  };
 
   # NVIDIA specific configuration for penglpc (single discrete GPU, no prime/offload)
   hardware.graphics = {
