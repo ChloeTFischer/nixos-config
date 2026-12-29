@@ -41,6 +41,10 @@ title_bar = "on"
 match.is_alone = true
 default_maximize = true
 
+# The default spreads out the windows of every workspace.
+[overview.spread]
+all_workspaces = false
+
 [animation.scratchpad]
 dim = 0.0
 
@@ -70,6 +74,8 @@ natural_scroll = true
 # Super+Space below.
 "Mod" = "overview-toggle"
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
+# Lays the workspace's windows out side by side, so none are hidden.
+"Mod+Grave" = { action = "overview-toggle spread", repeat = false }
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
 
