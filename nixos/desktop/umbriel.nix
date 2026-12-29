@@ -1,4 +1,4 @@
-e{ ... }:
+{ ... }:
 {
   # Adds an "Umbriel" entry to GDM's session menu, next to GNOME.
   programs.umbriel.enable = true;

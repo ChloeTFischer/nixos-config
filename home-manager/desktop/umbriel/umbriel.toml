@@ -60,6 +60,9 @@ natural_scroll = true
 "Mod+WheelDown" = "workspace-next"
 "Mod+Shift+WheelUp" = "window-focus-left"
 "Mod+Shift+WheelDown" = "window-focus-right"
+# Super tapped on its own. The default there is the launcher, which is on
+# Super+Space below.
+"Mod" = "overview-toggle"
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 "Alt+Tab" = "spawn noctalia msg window-switcher hold"
 "Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
