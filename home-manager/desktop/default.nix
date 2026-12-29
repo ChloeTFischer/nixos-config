@@ -7,6 +7,7 @@
     ./qt.nix
     ./dolphin.nix
     ./gnome/gnome.nix
+    ./umbriel
     # ./hyprland.nix
   ];
 }

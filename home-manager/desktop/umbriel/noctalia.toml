@@ -1,0 +1,18 @@
+[shell]
+polkit_agent = true
+
+[theme]
+builtin = "Tokyo-Night"
+# Noctalia would otherwise change GNOME's own light/dark setting.
+sync_color_scheme = false
+
+# Same as GNOME today: screen off and locked after 5 minutes.
+[idle.behavior.lock]
+timeout = 300
+action = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 305
+action = "screen_off"
+enabled = true

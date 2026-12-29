@@ -1,0 +1,94 @@
+# Only the differences from default.toml (Umbriel's packaged config).
+[include]
+files = ["default.toml"]
+
+# Chromium and Electron apps choose a keyring by desktop name and don't know
+# "umbriel". This old GNOME variable makes them use the GNOME keyring.
+[environment]
+GNOME_DESKTOP_SESSION_ID = "this-is-deprecated"
+
+# Keep an empty workspace at the top too, so windows can move up from the first
+# one. The empty one counts as workspace 1.
+[workspaces]
+empty_above = true
+
+[[scratchpad]]
+name = "terminal"
+spawn_when_empty = "wezterm --config \"window_decorations='NONE'\" start --always-new-process --class wezterm-dropdown"
+hide_when_empty = true
+capture_launches = false
+proportional_size = true
+
+# Naming a scratchpad removes the unnamed one that Super+Space uses.
+[[scratchpad]]
+name = "stash"
+
+[[window_rule]]
+match.app_id = "^wezterm-dropdown$"
+default_scratchpad = "terminal"
+default_focused = true
+default_floating_size = { width = 1.0, height = 0.6 }
+default_position = { x = 0, y = 0, anchor = "top" }
+
+# Title bars only while a workspace uses the stacking layout.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
+
+[animation.scratchpad]
+dim = 0.0
+
+# Only matters on penglaptop.
+[input.touchpad]
+tap = true
+natural_scroll = true
+
+[keybinds]
+# Super moves focus, Super+Shift moves the window. Up and down carry on into the
+# next workspace at the edge. Keys not listed here keep Umbriel's defaults.
+"Mod+Up" = "window-focus-or-workspace-up"
+"Mod+Down" = "window-focus-or-workspace-down"
+"Mod+K" = "window-focus-or-workspace-up"
+"Mod+J" = "window-focus-or-workspace-down"
+"Mod+Shift+Up" = "window-move-or-workspace-up"
+"Mod+Shift+Down" = "window-move-or-workspace-down"
+"Mod+Shift+K" = "window-move-or-workspace-up"
+"Mod+Shift+J" = "window-move-or-workspace-down"
+"Mod+Shift+H" = "column-move-left"
+"Mod+Shift+L" = "column-move-right"
+"Mod+WheelUp" = "workspace-previous"
+"Mod+WheelDown" = "workspace-next"
+"Mod+Shift+WheelUp" = "window-focus-left"
+"Mod+Shift+WheelDown" = "window-focus-right"
+"Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Alt+Tab" = "spawn noctalia msg window-switcher hold"
+"Alt+Shift+Tab" = "spawn noctalia msg window-switcher hold reverse"
+
+# Apps
+"Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
+"Mod+Return" = { action = "spawn wezterm", repeat = false }
+"Mod+V" = { action = "scratchpad-toggle terminal", repeat = false }
+"Mod+E" = { action = "spawn dolphin", repeat = false }
+"Mod+B" = { action = "spawn firefox", repeat = false }
+"Mod+Shift+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }
+"Mod+Shift+S" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+"Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
+
+# Windows
+"Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
+"Mod+C" = { action = "column-center", repeat = false }
+"Mod+BracketLeft" = { action = "window-consume-or-expel-left", repeat = false }
+"Mod+BracketRight" = { action = "window-consume-or-expel-right", repeat = false }
+
+# The stash. Naming a scratchpad means the default keys need its name too.
+"Mod+S" = { action = "scratchpad-toggle stash", repeat = false }
+"Mod+Alt+S" = { action = "window-move-to-scratchpad stash", repeat = false }
+"Mod+Shift+Space" = { action = "window-move-to-scratchpad stash", repeat = false }
+"Mod+Ctrl+Space" = { action = "window-restore-from-scratchpad stash", repeat = false }
+
+# System
+"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false }
+"Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
+"Mod+G" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
+"Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }

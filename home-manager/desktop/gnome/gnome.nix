@@ -9,7 +9,7 @@
     gnomeExtensions.appindicator
     gnomeExtensions.color-picker
     gnomeExtensions.window-calls
-    # Drops WezTerm down with Super+T (see dconf below). The patch makes a tap of
+    # Drops WezTerm down with Super+V (see dconf below). The patch makes a tap of
     # Super alone hide it too; the overview still opens.
     (gnomeExtensions.quake-terminal.overrideAttrs {
       postPatch = ''
@@ -54,11 +54,13 @@
     };
     "org/gnome/shell/extensions/quake-terminal" = {
       terminal-id = "wezterm-dropdown.desktop";
-      terminal-shortcut = [ "<Super>t" ];
+      terminal-shortcut = [ "<Super>v" ];
       # Same as ddterm's defaults.
       vertical-size = 60;
       render-on-current-monitor = true;
     };
+    # Super+V is the drop-down terminal, so notifications keep only Super+M.
+    "org/gnome/shell/keybindings".toggle-message-tray = [ "<Super>m" ];
     "org/gnome/desktop/wm/keybindings" = {
       switch-to-workspace-left = [ "<Control><Super>Left" ];
       switch-to-workspace-right = [ "<Control><Super>Right" ];

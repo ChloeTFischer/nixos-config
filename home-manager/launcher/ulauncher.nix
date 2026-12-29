@@ -42,5 +42,6 @@ in
     Name=Ulauncher
     Exec=${pkgs.ulauncher}/bin/ulauncher --hide-window
     X-GNOME-Autostart-enabled=true
+    OnlyShowIn=GNOME;
   '';
 }
